@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generative Typography Media Art</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Control Panel (Left) -->
+        <aside class="control-panel">
+            <div class="panel-header">
+                <h1>Type Arts</h1>
+                <p>Generative Typography</p>
+            </div>
+            
+            <div class="control-group">
+                <label for="mode-toggle">Render Mode</label>
+                <div class="custom-select">
+                    <select id="mode-toggle">
+                        <option value="2d" selected>2D Mode</option>
+                        <option value="3d">3D Mode</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="shape-select">Module Shape</label>
+                <div class="custom-select">
+                    <select id="shape-select">
+                        <option value="circle" selected>Circle (원/구)</option>
+                        <option value="square">Square (사각형/정육면체)</option>
+                        <option value="polygon">Polygon (다각형/테트라헤드론)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="size-slider">Module Size: <span id="size-value">10</span>px</label>
+                <input type="range" id="size-slider" min="4" max="40" value="10" step="2">
+            </div>
+            
+            <div class="control-group">
+                <label for="spacing-slider">Gap / Spacing: <span id="spacing-value">2</span>px</label>
+                <input type="range" id="spacing-slider" min="0" max="20" value="2" step="1">
+            </div>
+
+            <!-- 2D Specific Controls -->
+            <div id="controls-2d">
+                <div class="control-group">
+                    <label for="outline-dist-slider">Outline Dist: <span id="outline-dist-value">15</span>px</label>
+                    <input type="range" id="outline-dist-slider" min="0" max="50" value="15" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="outline-thick-slider">Outline Thick: <span id="outline-thick-value">2</span>px</label>
+                    <input type="range" id="outline-thick-slider" min="1" max="10" value="2" step="1">
+                </div>
+                <div class="control-group">
+                    <label for="outline-wiggle-slider">Outline Wiggle: <span id="outline-wiggle-value">5</span>px</label>
+                    <input type="range" id="outline-wiggle-slider" min="0" max="20" value="5" step="1">
+                </div>
+            </div>
+
+            <!-- 3D Specific Controls -->
+            <div id="controls-3d" style="display: none;">
+                <div class="control-group">
+                    <label for="depth-slider">Z-Depth (Layers): <span id="depth-value">3</span></label>
+                    <input type="range" id="depth-slider" min="1" max="10" value="3" step="1">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="clear-btn" class="btn primary">Clear Text</button>
+            </div>
+            
+            <div class="instructions">
+                <p><strong>How to use:</strong></p>
+                <p>Type anything on your keyboard. Beautiful generative art will form based on your input.</p>
+                <p>Change shape and size on the fly to see real-time updates.</p>
+            </div>
+        </aside>
+
+        <!-- Canvas Area (Right) -->
+        <main class="canvas-container" id="canvas-wrapper">
+            <canvas id="main-canvas"></canvas>
+            <div id="three-container" style="display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></div>
+            
+            <!-- A hidden hint text when empty -->
+            <div id="empty-hint" class="ambient-text">Start Typing...</div>
+        </main>
+    </div>
+
+    <!-- Generative Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
